@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>恋愛シミュレーションゲーム</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Arial', sans-serif;
+            background: #000;
+            color: #fff;
+            overflow: hidden;
+        }
+
+        .game-container {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+        }
+
+        .text-box {
+            background: rgba(0, 0, 0, 0.85);
+            padding: 25px 35px;
+            margin: 20px;
+            border-radius: 8px;
+            border: 2px solid #ddd;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+            position: relative;
+        }
+
+        .text-box::before {
+            content: '';
+            position: absolute;
+            top: -8px;
+            left: 50px;
+            width: 0;
+            height: 0;
+            border-left: 8px solid transparent;
+            border-right: 8px solid transparent;
+            border-bottom: 8px solid #ddd;
+        }
+
+        .character-name {
+            background: linear-gradient(135deg, #ff6b9d, #c44569);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 16px;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 10px rgba(255, 107, 157, 0.3);
+        }
+
+        .story-text {
+            font-size: 18px;
+            line-height: 1.8;
+            margin-bottom: 25px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.9);
+            color: #f0f0f0;
+        }
+
+        .question-text {
+            color: #ffeb3b;
+            font-weight: bold;
+            font-size: 19px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+        }
+
+        .choices {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .choice-button {
+            padding: 15px 25px;
+            background: linear-gradient(135deg, #ff6b9d, #c44569);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 107, 157, 0.3);
+        }
+
+        .choice-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 107, 157, 0.5);
+            background: linear-gradient(135deg, #ff8fab, #d55a7a);
+        }
+
+        .choice-button:active {
+            transform: translateY(0);
+        }
+
+        .goal-event {
+            text-align: center;
+            padding: 50px;
+            background: linear-gradient(135deg, #ff6b9d, #c44569);
+            border-radius: 20px;
+            margin: 50px;
+            box-shadow: 0 0 30px rgba(255, 107, 157, 0.5);
+        }
+
+        .goal-title {
+            font-size: 36px;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .goal-text {
+            font-size: 20px;
+            line-height: 1.6;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <!-- シーン1: スタート -->
+    <div class="game-container fade-in" id="scene1" style="background-image: url('link/scene1.jpg');">
+        <div class="text-box">
+            <div class="character-name">美咲</div>
+            <div class="story-text">
+                あなたは学校の帰り道、偶然昔の友達と出会いました。<br>
+                彼女はあなたを見つけて嬉しそうに手を振っています。<br><br>
+                <div class="question-text">どう対応しますか？</div>
+            </div>
+            <div class="choices">
+                <button class="choice-button" onclick="nextScene('scene2')">笑顔で手を振り返す</button>
+                <button class="choice-button" onclick="nextScene('scene2')">恥ずかしそうに小さく手を振る</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- シーン2 -->
+    <div class="game-container hidden" id="scene2" style="background-image: url('link/scene2.jpg');">
+        <div class="text-box">
+            <div class="character-name">美咲</div>
+            <div class="story-text">
+                彼女があなたの近くに駆け寄ってきました。<br>
+                「久しぶり！元気だった？」と明るく話しかけてきます。<br><br>
+                <div class="question-text">何と答えますか？</div>
+            </div>
+            <div class="choices">
+                <button class="choice-button" onclick="nextScene('scene3')">「元気だよ！君こそ元気そうだね」</button>
+                <button class="choice-button" onclick="nextScene('scene3')">「まあまあかな。君は相変わらず元気だね」</button>
+            </div>
+        </div>
+    </div>
+        
+
+    <!-- シーン3 -->
+    <div class="game-container hidden" id="scene3" style="background-image: url('link/scene3.jpg');">
+        <div class="text-box">
+            <div class="character-name">美咲</div>
+            <div class="story-text">
+                彼女は嬉しそうにあなたの話を聞いています。<br>
+                「今度の休日、良かったら一緒にお茶でもしない？」と誘ってきました。<br><br>
+                <div class="question-text">どう答えますか？</div>
+            </div>
+            <div class="choices">
+                <button class="choice-button" onclick="nextScene('goal')">「ぜひ！楽しみにしてるよ」</button>
+                <button class="choice-button" onclick="nextScene('goal')">「うん、いいね。どこか良い場所知ってる？」</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ゴールイベント -->
+    <div class="game-container hidden" id="goal" style="background-image: url('link/goal.jpg');">
+        <div class="goal-event">
+            <div class="goal-title">🎉 おめでとうございます！ 🎉</div>
+            <div class="goal-text">
+                あなたと彼女は素敵な再会を果たしました。<br>
+                これから新しい物語が始まります...<br><br>
+                <strong>HAPPY END</strong>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function nextScene(sceneId) {
+            // 現在のシーンを非表示にする
+            const currentScene = document.querySelector('.game-container:not(.hidden)');
+            currentScene.classList.add('hidden');
+            
+            // 次のシーンを表示する
+            const nextSceneElement = document.getElementById(sceneId);
+            nextSceneElement.classList.remove('hidden');
+            nextSceneElement.classList.add('fade-in');
+            
+            // アニメーション終了後にクラスを削除
+            setTimeout(() => {
+                nextSceneElement.classList.remove('fade-in');
+            }, 500);
+        }
+
+        // ページ読み込み時の初期化
+        document.addEventListener('DOMContentLoaded', function() {
+            // 最初のシーンのみ表示
+            document.getElementById('scene1').classList.remove('hidden');
+        });
+    </script>
+</body>
+</html>
